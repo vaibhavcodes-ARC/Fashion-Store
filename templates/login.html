@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="min-h-screen pt-24 bg-gradient-to-br from-stone-100 via-amber-50 to-gray-200">
+
+        <div class="max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-2 min-h-[85vh] bg-background">
+
+            <!-- Left Image -->
+            <div class="relative hidden lg:block">
+
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80"
+                    class="absolute inset-0 w-full h-full object-cover" alt="Fashion">
+
+                <div class="absolute inset-0 bg-black/35"></div>
+
+                <div class="absolute bottom-12 left-12 text-white">
+
+                    <p class="uppercase tracking-[8px] text-sm mb-4">
+                        StyleSphere
+                    </p>
+
+                    <h1 class="text-6xl font-bold leading-tight">
+                        Fashion<br>
+                        Begins<br>
+                        Here.
+                    </h1>
+
+                    <p class="mt-6 text-lg opacity-90 max-w-sm">
+                        Curated luxury collections inspired by timeless elegance.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Login -->
+            <div class="flex items-center justify-center bg-background px-12">
+
+                <div class="w-full max-w-md">
+
+                    <p class="uppercase tracking-[5px] text-secondary text-sm mb-2">
+                        Welcome Back
+                    </p>
+
+                    <h2 class="text-5xl font-bold mb-3">
+                        Sign In
+                    </h2>
+
+                    <p class="text-secondary mb-10">
+                        Continue your premium shopping experience.
+                    </p>
+
+                    
+            {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                <p class="{% if message.tags == 'error' %}text-red-600 bg-red-50 border-red-200{% else %}text-green-600 bg-green-50 border-green-200{% endif %} p-3 rounded border">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <form action="{% url 'login' %}" method="POST" class="space-y-6">
+                        {% csrf_token %}
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}                        <div>
+
+                            <label class="text-sm font-semibold">
+                                Email
+                            </label>
+
+                            <input id="email" name="email" name="email" type="email" required
+                                class="w-full mt-2 p-4 rounded-xl border border-bordercolor focus:ring-2 focus:ring-black outline-none">
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-sm font-semibold">
+                                Password
+                            </label>
+
+                            <input id="password" name="password" name="password" type="password" required
+                                class="w-full mt-2 p-4 rounded-xl border border-bordercolor focus:ring-2 focus:ring-black outline-none">
+
+                        </div>
+
+                        <button class="w-full bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo py-4 rounded-xl hover:bg-accent duration-300">
+
+                            Sign In
+
+                        </button>
+
+                    </form>
+
+                    <div class="mt-8 text-center">
+
+                        <p class="text-secondary">
+
+                            Don't have an account?
+
+                            <a href="{% url 'signup' %}" class="font-semibold underline">
+
+                                Create One
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="pt-32 pb-section-gap">
+<section class="max-w-max-width mx-auto px-margin-desktop py-12" id="product-detail-container">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-2 hidden md:flex flex-col gap-4">
+            {% for image in product.images.all %}
+            <img src="{{ image.image_url }}" class="w-full rounded-lg product-card-shadow mb-4 cursor-pointer hover:opacity-80 transition-opacity" onclick="document.getElementById('main-image').src='{{ image.image_url }}'">
+            {% endfor %}
+        </div>
+        <div class="md:col-span-5">
+            {% if product.images.first %}
+            <img id="main-image" src="{{ product.images.first.image_url }}" class="w-full rounded-lg product-card-shadow transition-transform duration-500">
+            {% else %}
+            <div class="w-full h-[500px] bg-surface rounded-lg"></div>
+            {% endif %}
+        </div>
+        <div class="md:col-span-5 flex flex-col justify-start">
+            <h1 class="font-display-lg text-4xl mb-2">{{ product.name }}</h1>
+              <div class="flex items-center gap-4 mb-2">
+                  <p class="font-label-caps text-inherit-variant tracking-widest text-xs">{{ product.category.name|upper }}</p>
+                  <p class="font-label-caps text-inherit-variant tracking-widest text-xs">SKU: {{ product.sku|default:"N/A" }}</p>
+                  <p class="font-label-caps {% if product.in_stock %}text-green-600{% else %}text-red-600{% endif %} tracking-widest text-xs">{% if product.in_stock %}IN STOCK ({{ product.stock_count }}){% else %}OUT OF STOCK{% endif %}</p>
+              </div>
+              <div class="flex items-center gap-4 mb-6">
+                  {% if product.discount_price %}
+                  <p class="font-body-md text-2xl font-bold text-red-600">₹{{ product.discount_price }}</p>
+                  <p class="font-body-md text-lg text-secondary line-through">₹{{ product.price }}</p>
+                  {% else %}
+                  <p class="font-body-md text-2xl font-bold">₹{{ product.price }}</p>
+                  {% endif %}
+              </div>
+              <p class="font-body-md text-inherit-variant mb-8">{{ product.description }}</p>
+              
+              <form action="{% url 'add_to_cart' product.id %}" method="POST" class="space-y-6" id="add-to-cart-form">
+                  {% csrf_token %}
+                  
+                  {% if product.sizes %}
+                  <div>
+                      <h4 class="font-label-md mb-2">SIZE</h4>
+                      <div class="flex flex-wrap gap-3">
+                          {% for size in product.sizes.split %}
+                          <button type="button" class="size-btn border border-bordercolor px-4 py-2 rounded text-sm hover:border-black transition-colors focus:outline-none" onclick="selectVariant(this, 'size', '{{ size }}')">{{ size }}</button>
+                          {% endfor %}
+                      </div>
+                      <input type="hidden" name="size" id="selected-size" required>
+                  </div>
+                  {% endif %}
+
+                  {% if product.colors %}
+                  <div>
+                      <h4 class="font-label-md mb-2">COLOR</h4>
+                      <div class="flex flex-wrap gap-3">
+                          {% for color in product.colors.split %}
+                          <button type="button" class="color-btn border border-bordercolor px-4 py-2 rounded text-sm hover:border-black transition-colors focus:outline-none" onclick="selectVariant(this, 'color', '{{ color }}')">{{ color }}</button>
+                          {% endfor %}
+                      </div>
+                      <input type="hidden" name="color" id="selected-color" required>
+                  </div>
+                  {% endif %}
+
+                <div class="flex items-center gap-4">
+                    <h4 class="font-label-caps text-xs tracking-widest">QUANTITY</h4>
+                    <div class="flex items-center border border-bordercolor rounded">
+                        <button type="button" class="px-3 py-1 hover:bg-surface" onclick="const q=document.getElementById('qty'); q.value=Math.max(1, parseInt(q.value)-1)">-</button>
+                        <input type="number" name="quantity" id="qty" value="1" min="1" class="w-12 text-center border-none focus:ring-0 p-0 text-sm h-8" readonly>
+                        <button type="button" class="px-3 py-1 hover:bg-surface" onclick="const q=document.getElementById('qty'); q.value=parseInt(q.value)+1">+</button>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" class="bg-primary text-white font-label-caps tracking-widest text-xs px-8 py-4 rounded hover:bg-accent transition-colors flex-grow text-center">ADD TO CART</button>
+                    <button type="button" class="bg-surface text-inherit font-label-caps tracking-widest text-xs px-8 py-4 rounded hover:bg-surface transition-colors flex-grow text-center">BUY NOW</button>
+                    <a href="{% url 'add_to_wishlist' product.id %}" class="border border-bordercolor text-inherit px-4 py-4 rounded hover:bg-surface transition-colors flex items-center justify-center">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </a>
+                </div>
+            </form>
+            
+            <div class="mt-12 space-y-4 border-t border-bordercolor pt-8">
+                <details class="group cursor-pointer">
+                    <summary class="font-label-caps text-sm tracking-widest flex justify-between items-center list-none">
+                        DELIVERY & RETURNS
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                    </summary>
+                    <p class="text-sm text-secondary mt-4 leading-relaxed">Free standard shipping on all orders over ₹5000. Returns accepted within 14 days of delivery.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="max-w-max-width mx-auto px-margin-desktop py-12">
+    <div class="border-t border-bordercolor pt-12 mt-12">
+        <h2 class="font-display-lg text-3xl mb-8">Customer Reviews</h2>
+        <div class="space-y-6">
+            {% for review in reviews %}
+            <div class="bg-surface p-6 rounded-lg">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="font-bold">{{ review.user.username }}</span>
+                    <span class="text-secondary text-sm">({{ review.rating }}/5)</span>
+                </div>
+                <p class="text-inherit-variant">{{ review.comment }}</p>
+                <p class="text-xs text-secondary mt-2">{{ review.created_at|date:"F j, Y" }}</p>
+            </div>
+            {% empty %}
+            <p class="text-secondary">No reviews yet. Be the first to review this product!</p>
+            {% endfor %}
+        </div>
+        
+        {% if user.is_authenticated %}
+        <div class="mt-12 bg-surface p-8 rounded-lg max-w-2xl">
+            <h3 class="font-headline-md text-2xl mb-6">Write a Review</h3>
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-bold mb-2">Rating</label>
+                    <select name="rating" class="w-full p-3 border border-bordercolor rounded">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Review</label>
+                    <textarea name="comment" rows="4" class="w-full p-3 border border-bordercolor rounded" required></textarea>
+                </div>
+                <button type="submit" class="bg-primary text-white px-8 py-3 rounded hover:bg-accent transition-colors">Submit Review</button>
+            </form>
+        </div>
+        {% else %}
+        <p class="mt-8 text-secondary"><a href="{% url 'login' %}" class="text-inherit underline">Log in</a> to write a review.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="max-w-max-width mx-auto px-margin-desktop py-12">
+    <div class="border-t border-bordercolor pt-12 mt-12">
+        <h2 class="font-display-lg text-3xl mb-8">Related Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for rel_prod in related_products %}
+            <a href="{% url 'product-detail' rel_prod.slug %}" class="group block">
+                <div class="aspect-[3/4] overflow-hidden rounded-lg bg-surface mb-4 relative">
+                    {% if rel_prod.images.first %}
+                    <img src="{{ rel_prod.images.first.image_url }}" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                    {% else %}
+                    <div class="w-full h-full bg-surface"></div>
+                    {% endif %}
+                </div>
+                <h3 class="font-bold text-inherit">{{ rel_prod.name }}</h3>
+                <p class="text-secondary">₹{{ rel_prod.price }}</p>
+            </a>
+            {% empty %}
+            <p class="text-secondary col-span-full">No related products found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+</main>
+<!-- Footer -->
+{% endblock %}

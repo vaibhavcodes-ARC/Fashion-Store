@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="flex-grow pt-32 pb-16 px-4 md:px-8 max-w-4xl mx-auto w-full">
+    <h1 class="font-headline-lg text-4xl mb-12 border-b pb-4">Order History</h1>
+    
+    <div id="orders-container" class="space-y-8">
+        <!-- Injected via JS -->
+    </div>
+</main>
+
+<script src="utils.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (!Auth.requireAuth()) return;
+        
+        const orders = Orders.getOrders().reverse(); // Show newest first
+        const container = document.getElementById('orders-container');
+        
+        if (orders.length === 0) {
+            container.innerHTML = '<p class="text-secondary py-12 text-center bg-surface rounded">You have not placed any orders yet.</p>';
+            return;
+        }
+        
+        orders.forEach(order => {
+            const date = new Date(order.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            let itemsHtml = order.items.map(item => `
+                <div class="flex gap-4 items-center mb-4">
+                    <img src="${item.image}" class="w-16 h-20 object-cover rounded shadow-sm border border-bordercolor">
+                    <div>
+                        <h4 class="font-bold text-sm">${item.name}</h4>
+                        <p class="text-xs text-secondary">Qty: ${item.quantity} | Size: ${item.size} | Color: ${item.color}</p>
+                    </div>
+                    <p class="ml-auto font-bold text-sm">₹${(item.price * item.quantity).toFixed(2)}</p>
+                </div>
+            `).join('');
+            
+            container.innerHTML += `
+                <div class="bg-surface p-6 rounded-lg border border-bordercolor shadow-sm">
+                    <div class="flex flex-wrap justify-between items-center border-b border-bordercolor pb-4 mb-6">
+                        <div>
+                            <p class="font-label-caps text-xs text-secondary mb-1">ORDER NUMBER</p>
+                            <p class="font-bold text-lg">${order.orderId}</p>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-xs text-secondary mb-1">DATE PLACED</p>
+                            <p class="font-bold">${date}</p>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-xs text-secondary mb-1">TOTAL AMOUNT</p>
+                            <p class="font-bold">₹${order.totals.total.toFixed(2)}</p>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-xs text-secondary mb-1">STATUS</p>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase">${order.status}</span>
+                        </div>
+                    </div>
+                    <div>
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        });
+    });
+</script>
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

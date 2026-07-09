@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="flex-grow flex items-center justify-center mt-24 py-12 px-4">
+
+    <div class="w-full max-w-7xl bg-background rounded-3xl overflow-hidden shadow-2xl grid md:grid-cols-2">
+
+        <!-- LEFT IMAGE PANEL -->
+        <div class="relative hidden md:block">
+
+            <img
+                src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1000&q=80"
+                alt="Fashion"
+                class="absolute inset-0 w-full h-full object-cover">
+
+            <div class="absolute inset-0 bg-black/35"></div>
+
+            <div class="absolute bottom-12 left-10 text-white">
+
+                <p class="uppercase tracking-[8px] text-sm mb-4">
+                    STYLESPHERE
+                </p>
+
+                <h2 class="text-6xl font-bold leading-tight mb-6">
+                    Create<br>
+                    Your Own<br>
+                    Style.
+                </h2>
+
+                <p class="text-lg text-gray-200 max-w-sm">
+                    Join thousands of fashion lovers and unlock premium collections made just for you.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIGNUP FORM -->
+
+        <div class="p-10 md:p-16">
+
+            <p class="uppercase tracking-[8px] text-sm text-secondary mb-3">
+                JOIN STYLESPHERE
+            </p>
+
+            <h1 class="text-5xl font-bold mb-2">
+                Create Account
+            </h1>
+
+            <p class="text-secondary mb-10">
+                Become a member and start your fashion journey.
+            </p>
+
+            
+            {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                <p class="{% if message.tags == 'error' %}text-red-600 bg-red-50 border-red-200{% else %}text-green-600 bg-green-50 border-green-200{% endif %} p-3 rounded border">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <form action="{% url 'signup' %}" method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                <div>
+                    <label for="name" class="block text-sm font-semibold mb-2">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name" name="first_name" name="first_name"
+                        required
+                        placeholder="Enter your full name"
+                        class="w-full border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-black">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold mb-2">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email" name="email" name="email"
+                        required
+                        placeholder="Enter your email"
+                        class="w-full border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-black">
+                </div>
+
+                <div>
+                    <label for="phone" class="block text-sm font-semibold mb-2">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone" name="phone" name="phone"
+                        required
+                        pattern="[0-9]{10}"
+                        placeholder="10-digit phone number"
+                        class="w-full border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-black">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold mb-2">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password" name="password" name="password"
+                        required
+                        minlength="8"
+                        placeholder="Create password"
+                        class="w-full border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-black">
+                </div>
+
+                <div>
+                    <label for="confirm_password" class="block text-sm font-semibold mb-2">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm_password" name="confirm_password"
+                        required
+                        minlength="8"
+                        placeholder="Re-enter password"
+                        class="w-full border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-black">
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo rounded-xl py-4 text-lg font-semibold hover:bg-accent transition">
+
+                    CREATE ACCOUNT
+
+                </button>
+
+            </form>
+
+            <div class="mt-8 text-center">
+
+                <p class="text-secondary">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}"
+                        class="font-semibold text-black hover:underline">
+
+                        Sign In
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+</script>
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="flex-grow mt-24 py-12 px-4 max-w-4xl mx-auto w-full">
+    
+    <div class="mb-12">
+        <h1 class="font-display-lg text-4xl mb-6">{{ title }}</h1>
+        <div class="prose prose-lg text-secondary space-y-6 leading-relaxed">
+            <p>Welcome to the StyleSphere {{ title }} page. This information governs your use of our premium platform and outlines our commitments to you.</p>
+            
+            <h3 class="font-headline-lg text-2xl text-inherit mt-8 mb-4">1. Introduction</h3>
+            <p>At StyleSphere, we believe in complete transparency and seamless experiences. All content, products, and services provided are subject to our stringent quality checks and global standards.</p>
+            
+            <h3 class="font-headline-lg text-2xl text-inherit mt-8 mb-4">2. Policies & Procedures</h3>
+            <p>For more detailed information regarding specific transactions, international shipping rates, and detailed return criteria, please contact our dedicated concierge team at <strong>support@stylesphere.com</strong>.</p>
+            
+            <p class="mt-12 text-sm">Last updated: July 2026</p>
+        </div>
+    </div>
+
+</main>
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

@@ -1,0 +1,457 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="pt-32 pb-24 bg-gradient-to-br from-[#fdfaf6] via-[#f8f5ef] to-[#f4efe8] min-h-screen">
+
+        <!-- Hero -->
+        <section class="max-w-7xl mx-auto px-8 mb-12">
+
+            <div class="rounded-[35px] overflow-hidden relative h-[280px]">
+
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=80"
+                    class="absolute inset-0 w-full h-full object-cover">
+
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+
+                <div class="relative z-10 h-full flex flex-col justify-center px-16">
+
+                    <p class="uppercase tracking-[8px] text-white/80 text-sm mb-3">
+                        STYLESPHERE
+                    </p>
+
+                    <h1 class="text-6xl font-bold text-white mb-5">
+                        My Shopping Bag
+                    </h1>
+
+                    <p class="text-gray-200 text-lg max-w-xl">
+                        Every piece tells a story. Complete your collection with timeless essentials curated exclusively
+                        for you.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="max-w-7xl mx-auto px-8">
+
+            <!-- Shipping Progress -->
+
+            <div class="bg-background rounded-3xl shadow-lg p-8 mb-8">
+
+                <div class="flex justify-between mb-3">
+
+                    <span class="font-semibold">
+                        Free Express Shipping
+                    </span>
+
+                    <span class="text-green-600 font-bold">
+                        ₹500 Away
+                    </span>
+
+                </div>
+
+                <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+
+                    <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-black to-yellow-500"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-3 gap-10">
+
+
+                <!-- LEFT -->
+
+
+                <div class="lg:col-span-2">
+
+
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold">Cart Items</h2>
+                        <a href="{% url 'search' %}" class="text-black font-semibold hover:underline">Continue Shopping &rarr;</a>
+                    </div>
+                    <div class="space-y-6">
+                        {% for item in cart_items %}
+                        <div id="cart-item-{{ item.id }}" class="flex gap-6 items-center border-b pb-6">
+                            <img src="{{ item.product.images.first.image_url }}" class="w-24 h-24 object-cover rounded-lg">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold">{{ item.product.name }}</h3>
+                                <p class="text-secondary text-sm mb-2">{{ item.product.brand.name }}</p>
+                                <div class="flex gap-4 text-sm text-secondary">
+                                    {% if item.size %}<span>Size: <strong class="text-black">{{ item.size }}</strong></span>{% endif %}
+                                    {% if item.color %}<span>Color: <strong class="text-black">{{ item.color }}</strong></span>{% endif %}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span id="subtotal-{{ item.id }}" class="font-bold text-lg">₹{{ item.subtotal }}</span>
+                                <div class="flex items-center border rounded-lg">
+                                    <button onclick="updateQuantity({{ item.id }}, 'decrease')" class="px-3 py-1 hover:bg-surface">-</button>
+                                    <span id="qty-{{ item.id }}" class="px-3">{{ item.quantity }}</span>
+                                    <button onclick="updateQuantity({{ item.id }}, 'increase')" class="px-3 py-1 hover:bg-surface">+</button>
+                                </div>
+                                <a href="{% url 'remove_from_cart' item.id %}" class="text-secondary hover:text-red-600">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </a>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-secondary py-8">Your cart is empty.</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <div id="cart-items" class="space-y-8">
+
+                        <!-- JS will generate products here -->
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ORDER SUMMARY -->
+
+
+                <div>
+
+                    <div class="sticky top-32 bg-background rounded-[30px] shadow-xl p-8 border border-bordercolor">
+
+
+                        <h2 class="text-3xl font-bold mb-8">
+                            Order Summary
+                        </h2>
+
+
+                        <div class="space-y-5">
+
+
+                            <div class="flex justify-between">
+
+                                <span>Subtotal</span>
+
+                                <span id="cart-subtotal">₹{{ subtotal|default:"0.00" }}</span>
+
+                            </div>
+
+
+                            <div class="flex justify-between">
+
+                                <span>Tax</span>
+
+                                <span id="cart-tax">₹0.00</span>
+
+                            </div>
+
+
+                            <div class="flex justify-between">
+
+                                <span>Shipping</span>
+
+                                <span class="text-green-600">
+                                    FREE
+                                </span>
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <div class="flex justify-between text-2xl font-bold">
+
+                                <span>Total</span>
+
+                                <span id="cart-total">₹{{ total|default:"0.00" }}</span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="mt-10">
+
+
+                            <label class="font-semibold mb-3 block">
+
+                                Promo Code
+
+                            </label>
+
+
+                            <div class="flex gap-3">
+
+
+                                <input type="text" placeholder="STYLE20" class="flex-1 rounded-xl border px-4 py-3">
+
+
+                                <button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-6 rounded-xl">
+
+                                    Apply
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        <button onclick="if(Auth.requireAuth('checkout.html')) window.location.href='checkout.html'"
+                            class="w-full mt-10 rounded-2xl bg-black hover:bg-accent text-white py-5 text-lg font-semibold transition">
+
+                            Secure Checkout
+
+                        </button>
+
+
+                        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+
+
+                            <div class="bg-surface rounded-xl p-4">
+
+                                🚚
+
+                                <p class="text-xs mt-2">
+                                    Fast Delivery
+                                </p>
+
+                            </div>
+
+
+                            <div class="bg-surface rounded-xl p-4">
+
+                                🔒
+
+                                <p class="text-xs mt-2">
+                                    Secure Payment
+                                </p>
+
+                            </div>
+
+
+                            <div class="bg-surface rounded-xl p-4">
+
+                                💎
+
+                                <p class="text-xs mt-2">
+                                    Premium Quality
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recommendations -->
+
+
+        <section class="max-w-7xl mx-auto px-8 mt-28">
+
+
+            <div class="flex justify-between items-center mb-10">
+
+                <h2 class="text-4xl font-bold">
+                    You May Also Like
+                </h2>
+
+                <a href="product.html" class="font-semibold hover:underline">
+
+                    View All →
+
+                </a>
+
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div
+                    class="bg-background rounded-[30px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+                        class="w-full h-72 object-cover">
+
+                    <div class="p-6">
+
+                        <p class="text-sm text-secondary uppercase tracking-[3px]">
+                            NEW ARRIVAL
+                        </p>
+
+                        <h3 class="text-2xl font-semibold mt-2">
+                            Satin Blazer
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-5">
+
+                            <span class="text-xl font-bold">
+                                ₹3,999
+                            </span>
+
+                            <button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-5 py-2 rounded-full hover:bg-accent">
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="bg-background rounded-[30px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80"
+                        class="w-full h-72 object-cover">
+
+                    <div class="p-6">
+
+                        <p class="text-sm text-secondary uppercase tracking-[3px]">
+                            EDITOR'S PICK
+                        </p>
+
+                        <h3 class="text-2xl font-semibold mt-2">
+                            Luxury Handbag
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-5">
+
+                            <span class="text-xl font-bold">
+                                ₹5,499
+                            </span>
+
+                            <button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-5 py-2 rounded-full hover:bg-accent">
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="bg-background rounded-[30px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+                        class="w-full h-72 object-cover">
+
+                    <div class="p-6">
+
+                        <p class="text-sm text-secondary uppercase tracking-[3px]">
+                            BESTSELLER
+                        </p>
+
+                        <h3 class="text-2xl font-semibold mt-2">
+                            Designer Heels
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-5">
+
+                            <span class="text-xl font-bold">
+                                ₹4,799
+                            </span>
+
+                            <button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-5 py-2 rounded-full hover:bg-accent">
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="bg-background rounded-[30px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+                        class="w-full h-72 object-cover">
+
+                    <div class="p-6">
+
+                        <p class="text-sm text-secondary uppercase tracking-[3px]">
+                            TRENDING
+                        </p>
+
+                        <h3 class="text-2xl font-semibold mt-2">
+                            Evening Dress
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-5">
+
+                            <span class="text-xl font-bold">
+                                ₹6,299
+                            </span>
+
+                            <button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-5 py-2 rounded-full hover:bg-accent">
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    
+    
+
+<script>
+function updateQuantity(itemId, action) {
+    const formData = new FormData();
+    formData.append('action', action);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+    fetch('/cart/update/' + itemId + '/', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'success') {
+            if(data.item_quantity === 0) {
+                document.getElementById('cart-item-' + itemId).remove();
+            } else {
+                document.getElementById('qty-' + itemId).innerText = data.item_quantity;
+                document.getElementById('subtotal-' + itemId).innerText = '₹' + parseFloat(data.item_subtotal).toFixed(2);
+            }
+            document.getElementById('cart-subtotal').innerText = '₹' + parseFloat(data.cart_subtotal).toFixed(2);
+            document.getElementById('cart-total').innerText = '₹' + parseFloat(data.cart_total).toFixed(2);
+            let badge = document.getElementById('cart-badge');
+            if(badge) badge.innerText = data.cart_count;
+        }
+    });
+}
+</script>
+
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

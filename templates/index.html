@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Hero Section -->
+<header class="relative w-full h-[819px] flex items-center justify-center overflow-hidden mb-section-gap">
+<div class="absolute inset-0 z-0 scale-105">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000" data-alt="A high-fashion editorial photograph of a woman wearing an avant-garde black silk dress, standing in a brightly lit, minimalist white architectural space. The lighting is soft and directional, highlighting the fabric's rich texture. The aesthetic is clean, luxurious, and modern, reflecting the STYLESPHERE brand's high-end editorial vibe with ample white space around the subject." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkx_LfJn9nRSX_DN_o178YkdpERms-bAuHYRqqE59sJ8f-rAgWHJex6IN3ONXAO_mV7f3J67dzLE3DaCoWTx54qH3zU48K5vzIWNXfSdL6tSUY6vo5mE8RbyByS6PqdbZF43qs4y-god72A8BI60u5ZuGSWUJwNd_qtq_sahswwgeCgDMIalFvJI2cpcHzTmnGKsX91tUQxVFD8mZoUQA1oBpH1CN0DqkD9dh5A0O7z6HVktZoCRg7g7LFSH9FZEXu296zfN44WQE')"></div>
+<div class="absolute inset-0 bg-black/5"></div>
+</div>
+<div class="relative z-10 text-center px-edge-margin-mobile">
+<span class="font-label-md text-inherit tracking-[0.3em] uppercase block mb-4">Summer 2024</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-inherit mb-8 max-w-4xl mx-auto italic">The Women's Edit</h1>
+<p class="font-body-lg text-secondary max-w-xl mx-auto mb-10">An exploration of fluid silhouettes and structured tailoring, designed for the modern visionary.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-10 py-4 rounded-full font-label-md hover:opacity-90 transition-all uppercase tracking-widest">Shop Collection</button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-inherit">expand_more</span>
+</div>
+</header>
+<!-- Luxury Features -->
+<section class="py-section-gap bg-surfaceest reveal">
+<div class="max-w-container-max mx-auto px-edge-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div class="flex flex-col items-center gap-stack-sm">
+<span class="material-symbols-outlined text-3xl">local_shipping</span>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Global Concierge</h5>
+<p class="text-xs text-secondary">Priority worldwide shipping</p>
+</div>
+<div class="flex flex-col items-center gap-stack-sm">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Lifetime Artisanry</h5>
+<p class="text-xs text-secondary">Craftsmanship guaranteed</p>
+</div>
+<div class="flex flex-col items-center gap-stack-sm">
+<span class="material-symbols-outlined text-3xl">eco</span>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Ethical Origin</h5>
+<p class="text-xs text-secondary">100% sustainable materials</p>
+</div>
+<div class="flex flex-col items-center gap-stack-sm">
+<span class="material-symbols-outlined text-3xl">support_agent</span>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Private Styling</h5>
+<p class="text-xs text-secondary">24/7 personal consultant</p>
+</div>
+</div>
+</section>
+<!-- Categories -->
+<section class="py-section-gap px-edge-margin-mobile md:px-edge-margin-desktop max-w-container-max mx-auto reveal">
+<div class="flex justify-between items-end mb-section-gap/2">
+<h2 class="font-headline-lg text-headline-lg">Shop by Curated Selection</h2>
+<a class="font-label-md text-label-md uppercase tracking-widest border-b border-primary pb-1 hover:opacity-70 transition-all" href="{% url 'search' %}">Explore All</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-6 gap-gutter">
+<!-- Category Loop Item -->
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md transition-transform duration-700 group-hover:scale-105">
+<img alt="Women" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClkOGitWxLJnR90a2wFtc1ttKFvrxr6JhIEPHKFp0m6MYWTgiayE5YIvn__F1_4J-onZG7AF-AEiJt4lBSCG1IaxohwYUqlGK1m-iZGMi0-sDP6UF_tDSBMiBRX7EY9sp8iybNdCDNATp-Cj9a23ErTG4lGrbE_DDkn7AmP2FxKT-ort_6DG-7uf1JdaXIulQtpI0JCqzHheaPwql7ZEumbQrKIvGjUwVLbSad6Wy4ShlwD1GbRsg0injT1p7rYg3l9cpTe5RHHY4">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Women</p>
+</a>
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md bg-surface transition-transform duration-700 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="Minimalist high-fashion men's category image featuring a tailored linen suit sleeve and high-quality watch against a warm neutral stone background. Soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4xuu7yBouGrEh2BFuXJyNYk_G_5-vSkysSJ8RyR97Fbwem7SqwD1OTOmLkEdHRYqbQcplppavFBxt4etdZDt1HV5z5Hva0hSC9jUge7I9KrYQ7MGNjpS0lRfQT0xeqQIggYERBqAI85HHzpFZpOEze1_tEhfc9Nxi9YmxPhm6BZP0NayvdWUMwqaZ78qSYc1BxrhLnSjBR8nl0c3G84QELnsWA2pm28xJNZKEZQiAmohOelOdPHLgNY9VXga5nwzAIVALA_S1z5Y">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Men</p>
+</a>
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md bg-surface transition-transform duration-700 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A collection of luxury leather shoes and boots arranged artistically in a circle on a pristine white marble floor. Minimalist high-end photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW3oRdE79-yhqjiZjBNkNRTJ5ROtd0wOtqVCNbxrPBoLn_O2PVNbby6pjEUfeXCvzqDtwnuOxPb_Q5XOx4XrLIgYZVco-vtZOL56-Jo4CUgxDdJZEdPrFlb3ikF0ojkQfR3P0zLp41LoW7HWwKK19KS2a7vMBtgDTDCAoEV0ICs8Gj_s-Yn8TT5HsGSOAPv1vS5CFCEvc8JK7wjMb6iu4NCcPwGe-Hupu9BAD7eNnG4vLa07XIeWdxSScWIeNP-FKLX7bnIYZl5CA">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Footwear</p>
+</a>
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md bg-surface transition-transform duration-700 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="Extreme close up of luxury silk scarves and fine gold jewelry. Textural detail, high fashion boutique aesthetic, warm golden hour lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7-hbgKorP92ZCwCsJWYOiu2xzmK0zPInPqvq4p20YE536tyQz2u7VdynRSa8OOnbxzBDy0B9YT1OS4sfpH9cyGHwrLxcRwc81d8Up7rM0HIbT-7Ndy0Kdhwto8Rw_f7QI15U8auDuebqYtJlwgTLCZeMi3CpN_yWllyasoVAuxjyeMjiMdehUiDy86OBI_ADFPRosmDxBfnn4QkCbPquEf93S_bJWdlLGdz_abM0FExtBx8yccWs7hoBvynoXOvCtPtCiz7EoRQU">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Accessories</p>
+</a>
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md bg-surface transition-transform duration-700 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="Luxury skincare bottles with minimalist labeling placed on a textured ceramic tray. Clean, light mode, spa-like botanical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtfz63E2QhVp_dphai-fv3KpqA0Y8hqdmKC7Mdbqld8_1C5WoZyW8BGk8Hkbkvrvx51CXPfUkT1QgrHJk_bbVftWgMn4kfMGurq7kHhz5VEVfou_fy4SNxYPdnqnat3-HxEuTWpBu942atuzlfcdJM6K9vH5Y54cTKT6Vyd16P2KyHXtminNIgdsurh73jjqrqNBHLyGTYGnMOKAe9d4CXRN-6eyiCKM8MgPKsXOQtEpxGe9fJjRrfNRjbbhqgdohlhLDLaiQVDlI">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Beauty</p>
+</a>
+<a class="group cursor-pointer block" href="/">
+<div class="aspect-square rounded-full overflow-hidden mb-stack-md bg-surface transition-transform duration-700 group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A curated collection of minimalist home objects: a designer chair, an abstract sculpture, and a neutral-toned vase in an airy loft space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYcRcvCMS3CgWoZYYTPNiaPZ3dd422unnmFe57lvcWhlY9_70YrWCVDUEKVqS8VrpYZ7DvHpKUlvhzK4VLDK3rHnwaa0QRFLr58-KDc-1H_Z1BlHmNa2wXCwpSUNKNzg-YHCelAFDslBuisSYhdjN2ezzyCll5vurk9dBHYyiW0dqZ-JIB529EzqudUF4AL88yexfuoQBO0PsttykAGoA-Cjg9VCmE8WrG7uvPhomLy4-724QELirFh1D0zXamX5FQekgBVn6Nw7A">
+</div>
+<p class="text-center font-label-md uppercase text-sm tracking-widest">Lifestyle</p>
+</a>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="py-section-gap px-edge-margin-mobile md:px-edge-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-stack-lg reveal">Seasonal Essentials</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+
+        {% for product in featured_products %}
+        <a class="product-card group relative bg-background rounded-lg overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.03)] reveal block active" href="{% url 'product-detail' product.slug %}">
+            <div class="aspect-[3/4] overflow-hidden relative">
+                {% if product.images.first %}
+                <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="{{ product.images.first.image_url }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="w-full h-full bg-surface"></div>
+                {% endif %}
+                <div class="absolute top-4 right-4 z-10">
+                    <button class="bg-background/80 backdrop-blur p-2 rounded-full hover:bg-background transition-all"><span class="material-symbols-outlined text-sm">favorite</span></button>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 p-4 transition-all duration-300 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-background/20 backdrop-blur-md">
+                    <button class="w-full bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo py-3 rounded-full font-label-md text-xs uppercase tracking-widest hover:bg-secondary transition-colors">Add to Cart</button>
+                </div>
+            </div>
+            <div class="p-4 text-center">
+                <p class="font-label-md text-xs uppercase text-secondary mb-1 tracking-widest">{{ product.brand.name }}</p>
+                <h4 class="font-headline-md text-body-md font-bold mb-1 truncate">{{ product.name }}</h4>
+                <p class="font-body-md text-sm text-secondary">₹{{ product.price }}</p>
+            </div>
+        </a>
+        {% empty %}
+        <p class="text-secondary text-center col-span-full">No featured products available.</p>
+        {% endfor %}
+
+</div>
+</section>
+<!-- Magazine Split Layout -->
+<section class="py-section-gap overflow-hidden">
+<div class="max-w-container-max mx-auto px-edge-margin-mobile md:px-edge-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="reveal">
+<div class="relative">
+<img class="w-full aspect-[4/5] object-cover rounded-lg" data-alt="Cinematic lifestyle fashion shot of a woman walking through a modern art gallery. She is wearing a trench coat and neutral trousers. The architecture is minimal and high-contrast. Shot in a premium editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxbg4PrWUvF688gGKaICJEsenio0fbPnE3DLkpnYgHLDOZSyVRAjCHhix_ybsy7iTkq1gNqcvF4oFmFD8V26cULrmaTq-hamdSaX5SCQCx9jO7ixMh3yTzv8zSu1Dc_Kly2yxns7SJ8LkoUYa9fXbXhPtKysvcj2azrOg1aExRvNPj9DCF0QcNSX0NQ1V1hP5_sbumBm11Nebz5saH4LJKU-k3KU82h046wgz3nQiltxRFE0m_znVCei7_viZZuoAHaOg1rZwWdEo">
+<div class="absolute -bottom-12 -right-12 w-48 h-64 border-4 border-white/50 rounded-lg hidden lg:block overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of fine jewelry and fabric textures. Minimalist and expensive feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqCKgmh5CE6mrMdRCUHEOyVLlK-sd2iUSlUigkyZKWgNewQEV_ivUOiQMauIfNntSXkamJapc6LtuIvjnBiZXwnBVpq-knVOSVT0w3SoeFMMggYy_-Tuzt-bQBoJDZRwqN7lFCxQdsUM_mLfkfxVZsWeaQbAWBtykZprEbOT04TVrpZ3XhOusydV_65Fxyxokl0-N25Hx2lLlKou4hlgEemeOOD76zKhAdZkni2zXejC9bIr8SbwGApyhCdAfU5qys7_nzrifP5l4">
+</div>
+</div>
+</div>
+<div class="reveal" style="transition-delay: 200ms;">
+<span class="font-label-md text-xs uppercase tracking-widest text-secondary mb-stack-md block">Curated Volume III</span>
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg mb-stack-lg italic leading-tight">The Art of Living Simply.</h2>
+<p class="font-body-lg text-secondary mb-stack-lg max-w-md">Our latest collection explores the boundary between rigid architecture and fluid textiles. Pieces designed to endure, tailored to inspire.</p>
+<div class="grid grid-cols-2 gap-stack-md mb-stack-lg">
+<div class="bg-surface p-4 rounded-lg">
+<h4 class="font-headline-md text-sm font-bold mb-1">Ethical Sourcing</h4>
+<p class="text-[10px] text-secondary">Every thread is tracked from source to garment.</p>
+</div>
+<div class="bg-surface p-4 rounded-lg">
+<h4 class="font-headline-md text-sm font-bold mb-1">Artisan Made</h4>
+<p class="text-[10px] text-secondary">Hand-finished details by master craftsmen.</p>
+</div>
+</div>
+<button class="border-b-2 border-primary pb-2 font-label-md text-label-md uppercase tracking-widest hover:opacity-50 transition-all">Read the Story</button>
+</div>
+</div>
+</section>
+<!-- Special Offer Banner -->
+<section class="py-section-gap px-edge-margin-mobile md:px-edge-margin-desktop reveal">
+<div class="relative rounded-xl overflow-hidden min-h-[500px] flex items-center justify-center text-center p-edge-margin-mobile">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover scale-105 transition-transform duration-[10s] hover:scale-100" data-alt="A panoramic high-fashion landscape image featuring a vast, empty salt flat with a solitary model in flowing white silk. High-key, bright, ethereal lighting. Modern editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDph81UM-IQh6vIM9CIaC1cZoYZux1YMwTxHWzML_4e6v8Focli4wJ7t0HdRnSfJzc_vNb98ahMGfYVi85yDBVoTbYI7kgCSH5xVkmLIwWTLOY6yksS2FzK8y2a2nyukJUOn7zh_ErA4-EWSIqR7NIC3amRH_CZIA78lvueuwd-4Upzb_XKY2hl36tGLZFtXtHQ2yu5UowNtVuJrmuvcdppm2fz3gTpLl75T-SpK1g8TSA4FkNmf1ULcYi35aNscxWLZjBhiSAOLK8">
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-on-primary-fixed text-4xl md:text-6xl mb-stack-md drop-shadow-lg">End of Season Curations</h2>
+<p class="font-body-lg text-on-primary-fixed mb-stack-lg opacity-90">Enjoy exclusive access to our archive collection with reductions of up to 40%.</p>
+<a class="bg-background text-inherit px-12 py-5 rounded-full font-label-md text-label-md uppercase tracking-widest hover:scale-105 transition-all shadow-xl inline-block" href="{% url 'search' %}">Shop The Archive</a>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap bg-surface reveal">
+<div class="max-w-container-max mx-auto px-edge-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg mb-section-gap/2">Voices of Refinement</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-background p-12 rounded-lg shadow-sm border border-bordercolor-variant/10">
+<div class="flex justify-center mb-6">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="Portrait of a sophisticated creative professional woman, neutral tones, soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfs5tyCb8f6uX89roAUJipE9j6afIgrCKkzO7AH_JDbfxrqw238O-4Uc7xVcLgWAekPy8ulzi1z7wu9WvOB90QtnQ7s2QZC4DJiXzmpw5cmr7-8Pca7ZARCU3Hn-UlPSfJQteb0iIGVvI0ezA3HYM-PbRC_WZ5AkMwlY7beT2n7-bhg7Uus4zRwjzgeqQhfcfIjRf08yJpp46cdMlaAv7v1GzGRoGYrKY_x-QrNwBO9fyfStuN2rGAVfgKUsIm5dMYomdjjnhmNDQ">
+</div>
+</div>
+<p class="font-body-md italic text-secondary mb-6 text-sm leading-relaxed">"The level of detail in the stitching and the quality of the linen is unparalleled. It truly feels like wearing a piece of architectural art."</p>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Elena Vance</h5>
+<p class="text-[10px] text-secondary">Interior Architect</p>
+</div>
+<div class="bg-background p-12 rounded-lg shadow-sm border border-bordercolor-variant/10 md:scale-105 z-10">
+<div class="flex justify-center mb-6">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="Portrait of an elegant man in a minimalist blazer, high-end editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1cz7kQBEgqpfRFZR9-q_jqtph8rQS5ZVObhuOi7BKY-6cdLLpIfr4nKLsvg7uHDAWOV1GCGBlqmsXCL0UlyQBqlNLxx6ZyHNkN6lmlTlbEGjpXFLtGIkilmIewoon7Pk4YcFqt33VrIj2MsaIC3MhzXWPX1T-wjsDcShyApfZOV7lZnd8OxKBnSwLutPQvObIQSZIKKgGJw65kp7QruC9gXJOj_T8Y_xubm2hxx2-OXIi-9YHLhRDXV0vMs6SraOzvn2Ro9DF6JA">
+</div>
+</div>
+<p class="font-body-md italic text-secondary mb-6 text-sm leading-relaxed">"StyleSphere isn't just about clothes; it's a philosophy. Every purchase I've made has become a foundational piece in my wardrobe."</p>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Julian Thorne</h5>
+<p class="text-[10px] text-secondary">Art Curator</p>
+</div>
+<div class="bg-background p-12 rounded-lg shadow-sm border border-bordercolor-variant/10">
+<div class="flex justify-center mb-6">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="Portrait of a stylish woman with a minimalist aesthetic, high-fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9_dyPfWA7GrDbpQldyvndzoC9OoHPMnB5sQK14znJxGfh6QVhb5vdaIi-ACHy1CwD_qulpg0fN-zLukT5yfABQqv1T6px0RmojKyAzdpmW_snf3kr5ADfQxqmQpMllj8C7Kb6S9uhfvrkih0VMyqobwkuA32eKP3QHbqP2zX-m5f0CbCOs8u-7S-A5WQHdqMoZxGVw7k4xr-wZqQTiyAPYknstEoHRCCUACahr5ULVlcQjp35f0kXouVNryHqkGV3PVOCGVNFLw0">
+</div>
+</div>
+<p class="font-body-md italic text-secondary mb-6 text-sm leading-relaxed">"I appreciate the transparency of their sourcing. It's rare to find such high-end luxury that also aligns with my ethical values."</p>
+<h5 class="font-label-md uppercase text-xs tracking-widest">Sophia Chen</h5>
+<p class="text-[10px] text-secondary">Sustainable Consultant</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Instagram Gallery -->
+<section class="py-section-gap reveal">
+<div class="max-w-container-max mx-auto px-edge-margin-mobile md:px-edge-margin-desktop">
+<div class="flex justify-between items-end mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg">@STYLESPHERE</h2>
+<a class="font-label-md text-xs uppercase tracking-widest text-secondary hover:text-inherit transition-all" href="/">Follow Our Journey</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<a class="relative group cursor-pointer overflow-hidden aspect-square block" href="{% url 'search' %}">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Instagram style shot of a minimalist cafe interior with luxury fashion accessories on the table. Soft morning sun." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcRpx2xw4XRrusfqCl9n5DcPxZ_rKYIuWk603CaPTgmMDap8YComeKDUgVTrrak2qGUiepv-sbNX4qpwjtk_K_Y2R4oznpJJ_tEViplnH38y7o-mIUqyPO5rrddkPvsDBU2wPHQ5oAaNtPLNYO9eeH1bMhZ0zFde8qIruHYeCEMjtHRkyD7FPbwckjjpKeNKrid7rbrsjyb-HP5l-UyAyWujp9jg5GGXvZ2l8WJ-uNOMAhmAL52h4OqpX0otAGk3boYvpocF5OF90">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-label-md text-xs uppercase tracking-widest border border-white px-4 py-2">Shop Now</span>
+</div>
+</a>
+<a class="relative group cursor-pointer overflow-hidden aspect-square block" href="{% url 'search' %}">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close up of high-end tailoring details. Fabric texture focus, luxury editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7UXD68LDXsggrSRPx4NEQLlIT50cTxp24RTJyiU-mKh3DfbK7xlBCfBMCZs7fhDD4aky2NwCd9HGvNxniyaniAdAOnKX3M-QG87EtSbUtzKcCy13ir3tCBGskwLBDecz1XI278usKy7-nGErVfrD4aIxlJw8oYQzX_CPAFvwMIgsWRYOE10ihdW3MwF_cpqATefjN8r6vrtudGsK-OWm5g8FTWXo5m56-e0zXZ0LdL7SKA0i5FBibM-Z9ULLFG8z31Zf5Ntw5Acc">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-label-md text-xs uppercase tracking-widest border border-white px-4 py-2">Shop Now</span>
+</div>
+</a>
+<a class="relative group cursor-pointer overflow-hidden aspect-square block" href="{% url 'search' %}">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Fashion model posing in a minimalist concrete architectural environment. Dramatic shadows, neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATG4IjlW9HRCG0BgmFY_nBUi0LgeTfjQ6gcNO2F9l6cty2FP4FK8OZH6Qhr9kAfbq3plV4bRAk5Cin-S8DkuQcHFTBPkNJSy4CaT7h6fMaeHrDAmBZSrwUrFfN5WL1y4DtuO2vVzpRdLQ9ooxsTrfErAQPt6CiiaPbw2A9VKjckvC6CePn-RWVea-1Gt5wnKP6TMEZlUGerqNtm9K54hBsHvQ-lXJOTFaknLQh4ybdYQSd0OyqYjcPUKdva2n5mUIAYqJjQF_g5Y4">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-label-md text-xs uppercase tracking-widest border border-white px-4 py-2">Shop Now</span>
+</div>
+</a>
+<a class="relative group cursor-pointer overflow-hidden aspect-square block" href="{% url 'search' %}">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Flat lay of minimalist wardrobe essentials: beige blazer, leather boots, gold watch. High-key lighting, clean look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDS5sx58tQlE3nuiZKyXdpisWTssxZ1XwHGJXRcUESC6EKGuKDtNMTGSKrMp_TeTMwzP1i5tYXKq82ZZr-6T4ZIYAw-WELtxl_Zq90aS9hJBX3KgoqvoXc4qbt0D2QpxsKLlSwYEYuiZ0pzLCD7OA4COcUhHiFpMZ0S45koEL78Sq6icS-Sycr_QcPwE5F-8MTlkn5Uit3Mo3JJ7zlMnv6J9HTsRYJEF0cqbtHFDQFIhzEWdjtseoAJIExKtk-Xtl22ywLSR8kH6s">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-label-md text-xs uppercase tracking-widest border border-white px-4 py-2">Shop Now</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-section-gap bg-luxury-navy text-white">
+<div class="max-w-2xl mx-auto px-edge-margin-mobile text-center">
+<h2 class="font-headline-lg text-4xl mb-stack-md">The Monthly Digest</h2>
+<p class="font-body-md text-on-primary/70 mb-stack-lg">Receive early access to collections, private events, and editorial insights. Unsubscribe at any time.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-background/10 border-none rounded-full px-8 py-4 text-on-primary placeholder:text-on-primary/30 focus:ring-1 focus:ring-white/50 text-sm tracking-widest" placeholder="ENTER YOUR EMAIL" type="email">
+<a class="bg-background text-inherit px-10 py-4 rounded-full font-label-md text-xs uppercase tracking-widest hover:bg-secondary-fixed transition-colors inline-block text-center cursor-pointer" href="/">Subscribe</a>
+</form>
+</div>
+</section>
+<!-- Footer -->
+{% endblock %}

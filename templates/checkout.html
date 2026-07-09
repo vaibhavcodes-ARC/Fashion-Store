@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="pt-32 pb-24 bg-gradient-to-br from-[#faf7f3] via-[#fffdfb] to-[#f3ede7] min-h-screen">
+
+<section class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-16">
+
+<p class="uppercase tracking-[8px] text-sm text-secondary mb-3">
+Luxury Checkout
+</p>
+
+<h1 class="text-6xl font-serif mb-4">
+Complete Your Order
+</h1>
+
+<p class="text-secondary">
+Every detail matters.
+</p>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+<!-- LEFT -->
+
+<div class="lg:col-span-2">
+
+<div class="bg-background/80 backdrop-blur-lg rounded-[35px] p-10 shadow-xl border border-bordercolor">
+
+<h2 class="text-3xl font-serif mb-8">
+Shipping Information
+</h2>
+
+<form id="checkout-form" class="space-y-6">
+
+<input
+id="address"
+type="text"
+placeholder="Street Address"
+class="w-full rounded-2xl border border-bordercolor p-5 bg-[#fafafa] focus:outline-none focus:border-black transition"
+/>
+
+<div class="grid md:grid-cols-2 gap-5">
+
+<input
+id="city"
+type="text"
+name="city" required placeholder="City"
+class="rounded-2xl border border-bordercolor p-5 bg-[#fafafa]"
+/>
+
+<input
+id="state"
+type="text"
+placeholder="State"
+class="rounded-2xl border border-bordercolor p-5 bg-[#fafafa]"
+/>
+
+</div>
+
+<input
+id="zip"
+type="text"
+placeholder="PIN Code"
+class="w-full rounded-2xl border border-bordercolor p-5 bg-[#fafafa]"
+/>
+
+<div class="pt-8">
+
+<h2 class="text-3xl font-serif mb-6">
+Payment Method
+</h2>
+
+<div class="space-y-4">
+
+<label class="flex items-center justify-between border rounded-2xl p-5 cursor-pointer hover:border-black transition">
+
+<div>
+
+<h3 class="font-semibold">
+Credit / Debit Card
+</h3>
+
+<p class="text-sm text-secondary">
+Visa • Mastercard • RuPay
+</p>
+
+</div>
+
+<input
+type="radio"
+name="payment"
+checked
+/>
+
+</label>
+
+<label class="flex items-center justify-between border rounded-2xl p-5 cursor-pointer hover:border-black transition">
+
+<div>
+
+<h3 class="font-semibold">
+UPI
+</h3>
+
+<p class="text-sm text-secondary">
+PhonePe • Google Pay • Paytm
+</p>
+
+</div>
+
+<input
+type="radio"
+name="payment"
+/>
+
+</label>
+
+<label class="flex items-center justify-between border rounded-2xl p-5 cursor-pointer hover:border-black transition">
+
+<div>
+
+<h3 class="font-semibold">
+Cash on Delivery
+</h3>
+
+<p class="text-sm text-secondary">
+Pay when delivered
+</p>
+
+</div>
+
+<input
+type="radio"
+name="payment"
+/>
+
+</label>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div>
+
+<div class="sticky top-32 bg-background rounded-[35px] shadow-2xl p-8 border border-bordercolor">
+
+<h2 class="text-3xl font-serif mb-8">
+Order Summary
+</h2>
+
+<div
+id="checkout-items"
+class="space-y-5 mb-8">
+</div>
+
+<hr class="my-6">
+
+<div class="space-y-4 text-gray-700">
+
+<div class="flex justify-between">
+
+<span>Subtotal</span>
+
+<span>₹{{ subtotal }}</span>
+
+</div>
+
+<div class="flex justify-between">
+
+<span>Shipping</span>
+
+<span>₹500.00</span>
+
+</div>
+
+<div class="flex justify-between">
+
+<span>Tax</span>
+
+<span>₹0.00</span>
+
+</div>
+
+</div>
+
+<hr class="my-6">
+
+<div class="flex justify-between text-2xl font-bold">
+
+<span>Total</span>
+
+<span>₹{{ total }}</span>
+
+</div>
+
+<button type="submit" class="mt-8 w-full py-5 rounded-full bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo text-lg hover:bg-neutral-800 transition">Place Order</button>
+</form>
+
+<p class="mt-5 text-center text-sm text-secondary">
+✨ Secure payment powered by Stylesphere
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (!Auth.requireAuth()) return;
+        
+        const items = Cart.getItems();
+        if (items.length === 0) {
+            window.location.href = 'cart.html';
+            return;
+        }
+        
+        const itemsContainer = document.getElementById('checkout-items');
+        items.forEach(item => {
+            itemsContainer.innerHTML += `
+                <div class="flex gap-4 items-center">
+                    <img src="${item.image}" class="w-12 h-16 object-cover rounded shadow-sm">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm truncate">${item.name}</h4>
+                        <p class="text-xs text-secondary">Qty: ${item.quantity} | Size: ${item.size}</p>
+                    </div>
+                    <p class="font-bold text-sm">₹${item.price * item.quantity}</p>
+                </div>
+            `;
+        });
+        
+        const totals = Cart.getTotal();
+        document.getElementById('summary-subtotal').textContent = '₹' + totals.subtotal.toFixed(2);
+        document.getElementById('summary-shipping').textContent = '₹' + totals.shipping.toFixed(2);
+        document.getElementById('summary-tax').textContent = '₹' + totals.tax.toFixed(2);
+        document.getElementById('summary-total').textContent = '₹' + totals.total.toFixed(2);
+        
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            
+            const orderData = {
+                items: Cart.getItems(),
+                totals: totals,
+                shippingInfo: {
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zip: document.getElementById('zip').value
+                },
+                paymentMethod: payment
+            };
+            
+            Orders.placeOrder(orderData);
+            
+            // Get the order ID that was just placed (last one in array)
+            const allOrders = Orders.getOrders();
+            const latestOrder = allOrders[allOrders.length - 1];
+            
+            Cart.clear();
+            
+            sessionStorage.setItem('latestOrder', JSON.stringify(latestOrder));
+            window.location.href = 'success.html';
+        });
+    });
+</script>
+
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

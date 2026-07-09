@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="flex-grow mt-24 py-12 px-4 max-w-5xl mx-auto w-full">
+    
+    <div class="text-center mb-16">
+        <h1 class="font-display-lg text-5xl mb-6">Latest Articles</h1>
+        <p class="text-xl text-secondary max-w-2xl mx-auto">Redefining premium fashion with a commitment to quality, craftsmanship, and sustainable practices.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 items-center">
+        <div>
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" class="w-full rounded-lg shadow-lg">
+        </div>
+        <div>
+            <h2 class="font-headline-lg text-3xl mb-4">The Vision</h2>
+            <p class="text-secondary mb-4 leading-relaxed">Founded on the principles of timeless elegance and modern sophistication, StyleSphere is more than just an e-commerce platform. It is a curated destination for those who appreciate the finer things in life.</p>
+            <p class="text-secondary leading-relaxed">We travel the globe to partner with artisan creators, bringing you exclusive pieces that tell a story of dedication and unparalleled craftsmanship.</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-16">
+        <div class="bg-surface p-8 rounded-lg">
+            <span class="material-symbols-outlined text-4xl mb-4">eco</span>
+            <h3 class="font-bold mb-2">Sustainability</h3>
+            <p class="text-sm text-secondary">Committed to ethical sourcing and reducing our environmental footprint across the supply chain.</p>
+        </div>
+        <div class="bg-surface p-8 rounded-lg">
+            <span class="material-symbols-outlined text-4xl mb-4">diamond</span>
+            <h3 class="font-bold mb-2">Premium Quality</h3>
+            <p class="text-sm text-secondary">Every piece is rigorously inspected to meet our exacting standards of luxury and durability.</p>
+        </div>
+        <div class="bg-surface p-8 rounded-lg">
+            <span class="material-symbols-outlined text-4xl mb-4">local_shipping</span>
+            <h3 class="font-bold mb-2">Global Shipping</h3>
+            <p class="text-sm text-secondary">Fast, secure, and fully tracked delivery to over 100 countries worldwide.</p>
+        </div>
+    </div>
+
+    <div class="text-center border-t border-bordercolor pt-16">
+        <h2 class="font-headline-lg text-3xl mb-4">Contact Us</h2>
+        <p class="text-secondary mb-2">Have questions? Our concierge team is here to help.</p>
+        <p class="font-bold">support@stylesphere.com</p>
+        <p class="font-bold mb-8">+1 (800) 123-4567</p>
+        <a href="{% url 'search' %}" class="inline-block bg-primary text-white font-label-caps tracking-widest py-3 px-8 hover:bg-accent transition-colors rounded">DISCOVER THE COLLECTION</a>
+    </div>
+
+</main>
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="max-w-md w-full bg-surface p-12 rounded-lg text-center shadow-sm">
+    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full mx-auto flex items-center justify-center mb-6">
+        <span class="material-symbols-outlined text-4xl">check_circle</span>
+    </div>
+    <h1 class="font-headline-lg text-3xl mb-4">Order Successful</h1>
+    <p class="text-secondary mb-2">Thank you, <span class="font-bold">{{ request.user.first_name }}</span>!</p>
+    <p class="text-sm text-secondary mb-8">Your order <span class="font-bold text-inherit">{{ order.invoice_number }}</span> has been confirmed. Estimated delivery is within 3-5 business days.</p>
+    
+    <div class="bg-background rounded p-4 text-left text-sm mb-8 shadow-sm">
+        <p class="mb-2"><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+        <p class="mb-2"><strong>Payment:</strong> {{ order.payment_method }}</p>
+        <p><strong>Shipping to:</strong> {{ order.shipping_address }}</p>
+    </div>
+    
+    <div class="space-y-4">
+        <a href="{% url 'profile' %}" class="block w-full bg-primary text-white font-label-caps tracking-widest py-4 hover:bg-accent transition-colors uppercase text-sm">
+            VIEW ORDER DETAILS
+        </a>
+        <a href="{% url 'index' %}" class="block w-full border border-primary text-inherit font-label-caps tracking-widest py-4 hover:bg-surface transition-colors uppercase text-sm">
+            CONTINUE SHOPPING
+        </a>
+    </div>
+</div>
+
+
+
+
+<script src="/static/js/animations.js"></script>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="pt-32 pb-section-gap">
+<!-- Header Section -->
+<header class="px-edge-margin-desktop max-w-container-max mx-auto mb-stack-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div class="space-y-stack-sm">
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest">Search Results</p>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-inherit">{% if category_name %}{{ category_name }}{% elif query %}Search: {{ query }}{% else %}All Products{% endif %}</h1>
+</div>
+<div class="pb-2">
+<p class="font-body-md text-body-md text-secondary">{{ products|length }} items found</p>
+</div>
+</div>
+</header>
+<!-- Filter Bar -->
+<section class="sticky top-20 z-40 px-edge-margin-desktop max-w-container-max mx-auto mb-stack-lg">
+<div class="flex items-center justify-between py-4 bg-surface/50 backdrop-blur-md border-b border-surface-container">
+<div class="flex gap-stack-md overflow-x-auto no-scrollbar">
+<a href="{% url 'search' %}" class="{% if not request.GET.category and not request.GET.sort %}bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo{% else %}bg-surface hover:bg-surface transition-colors{% endif %} px-6 py-2 rounded-full font-label-md text-label-md flex-shrink-0">All Products</a>
+<a href="{% url 'search' %}?sort=newest" class="{% if request.GET.sort == 'newest' %}bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo{% else %}bg-surface hover:bg-surface transition-colors{% endif %} px-6 py-2 rounded-full font-label-md text-label-md flex-shrink-0">New In</a>
+<a href="{% url 'search' %}?category=Mens Wear" class="{% if request.GET.category == 'Mens Wear' %}bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo{% else %}bg-surface hover:bg-surface transition-colors{% endif %} px-6 py-2 rounded-full font-label-md text-label-md flex-shrink-0">Men</a>
+<a href="{% url 'search' %}?category=Womens Wear" class="{% if request.GET.category == 'Womens Wear' %}bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo{% else %}bg-surface hover:bg-surface transition-colors{% endif %} px-6 py-2 rounded-full font-label-md text-label-md flex-shrink-0">Women</a>
+<a href="{% url 'search' %}?category=Accessories" class="{% if request.GET.category == 'Accessories' %}bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo{% else %}bg-surface hover:bg-surface transition-colors{% endif %} px-6 py-2 rounded-full font-label-md text-label-md flex-shrink-0">Accessories</a>
+</div>
+<div class="hidden md:flex items-center gap-2 text-secondary">
+<span class="font-label-md text-label-md">Sort by</span>
+<div class="relative group cursor-pointer">
+    <div class="flex items-center gap-1 font-label-md text-label-md text-inherit">
+        {% if request.GET.sort == 'price_asc' %}Price: Low to High
+        {% elif request.GET.sort == 'price_desc' %}Price: High to Low
+        {% elif request.GET.sort == 'newest' %}Newest
+        {% else %}Featured{% endif %}
+        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+    </div>
+    <div class="absolute right-0 top-full mt-2 w-48 bg-background border border-bordercolor shadow-lg rounded-md hidden group-hover:block z-50">
+        <a href="?{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}sort=price_asc" class="block px-4 py-2 hover:bg-surface">Price: Low to High</a>
+        <a href="?{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}sort=price_desc" class="block px-4 py-2 hover:bg-surface">Price: High to Low</a>
+        <a href="?{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}sort=newest" class="block px-4 py-2 hover:bg-surface">Newest</a>
+    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Grid -->
+<section class="px-edge-margin-desktop max-w-container-max mx-auto">
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-stack-lg">
+    {% for product in products %}
+    <a class="parallax-card group cursor-pointer block" href="{% url 'product-detail' product.slug %}">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-surface mb-stack-md">
+            {% if product.images.first %}
+            <div class="image-inner w-full h-full bg-cover bg-center" style="background-image: url('{{ product.images.first.image_url }}')"></div>
+            {% else %}
+            <div class="image-inner w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80')"></div>
+            {% endif %}
+            
+            {% if product.is_featured %}
+            <div class="absolute top-4 left-4 bg-luxury-navy text-white hover:bg-charcoal focus:ring-4 focus:ring-deep-indigo px-3 py-1 rounded-full shadow-sm">
+                <span class="font-label-md text-[10px] uppercase">Featured</span>
+            </div>
+            {% endif %}
+            
+            <form action="{% url 'add_to_cart' product.id %}" method="POST" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="absolute bottom-6 right-6 w-12 h-12 bg-background/90 glass-effect rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center hover:bg-primary hover:text-on-primary">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                </button>
+            </form>
+            
+            <form action="{% url 'add_to_wishlist' product.id %}" method="POST" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="absolute top-4 right-4 w-10 h-10 bg-background/90 glass-effect rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center hover:text-red-500">
+                    <span class="material-symbols-outlined text-[20px]">favorite</span>
+                </button>
+            </form>
+            
+        </div>
+        <div class="text-center md:text-left space-y-1">
+            <h3 class="font-headline-md text-headline-md text-inherit">{{ product.name }}</h3>
+            <p class="font-body-md text-body-md text-secondary">{{ product.brand.name }} — ₹{{ product.price }}</p>
+        </div>
+    </a>
+    {% empty %}
+    <div class="col-span-full py-20 text-center">
+        <h2 class="text-2xl text-secondary">No products found.</h2>
+    </div>
+    {% endfor %}
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Pagination -->
+<section class="mt-section-gap px-edge-margin-desktop max-w-container-max mx-auto text-center">
+<div class="flex items-center justify-center gap-stack-md">
+<button class="w-12 h-12 rounded-full border border-bordercolor flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-body-md text-body-md px-4">1 / 2</span>
+<button class="w-12 h-12 rounded-full border border-bordercolor flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+
+    <div class="mt-12 flex justify-center items-center gap-4">
+        {% if products.has_previous %}
+        <a href="?page=1{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="p-2 hover:bg-surface rounded-full"><span class="material-symbols-outlined">first_page</span></a>
+        <a href="?page={{ products.previous_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="p-2 hover:bg-surface rounded-full"><span class="material-symbols-outlined">chevron_left</span></a>
+        {% endif %}
+        
+        <span class="font-bold">Page {{ products.number }} of {{ products.paginator.num_pages }}</span>
+        
+        {% if products.has_next %}
+        <a href="?page={{ products.next_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="p-2 hover:bg-surface rounded-full"><span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="?page={{ products.paginator.num_pages }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="p-2 hover:bg-surface rounded-full"><span class="material-symbols-outlined">last_page</span></a>
+        {% endif %}
+    </div>
+</main>
+
+<!-- Footer -->
+{% endblock %}

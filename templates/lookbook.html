@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="pt-32 pb-20">
+    <section class="max-w-7xl mx-auto px-6 mb-20 text-center">
+        <h1 class="text-5xl font-serif text-black mb-6">The Lookbook</h1>
+        <p class="text-secondary max-w-2xl mx-auto">Explore our seasonal campaigns, editorial collections, and style inspiration.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {% for collection in collections %}
+            <a href="{% url 'collection' collection.slug %}" class="group block cursor-pointer">
+                <div class="relative overflow-hidden aspect-[4/5] bg-surface rounded-lg mb-6">
+                    {% if collection.product_set.first and collection.product_set.first.images.first %}
+                    <img src="{{ collection.product_set.first.images.first.image_url }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="{{ collection.name }}">
+                    {% else %}
+                    <div class="w-full h-full bg-surface flex items-center justify-center text-secondary">No Image</div>
+                    {% endif %}
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="px-8 py-3 bg-background text-black font-semibold uppercase tracking-widest text-sm rounded-full shadow-lg">Explore</span>
+                    </div>
+                </div>
+                <h2 class="text-3xl font-serif text-black mb-2">{{ collection.name }}</h2>
+                <p class="text-secondary">View the curated pieces</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}
